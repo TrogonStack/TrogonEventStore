@@ -1,18 +1,20 @@
 name: Cherry pick PR commits for label
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
 permissions: {}
 
 jobs:
   cherry_pick_pr_for_label:
     name: Cherry pick PR commits for label
+    # A fork pull request only ever gets a read-only token, so the branch and pull request this
+    # creates cannot be written for it; cherry-pick those by hand.
+    if: github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Cherry Pick PR for label
         uses: EventStore/Automations/cherry-pick-pr-for-label@2722c4ba047cf2c9806fe7a2bad8712bb545e0d7 # master
         with:
