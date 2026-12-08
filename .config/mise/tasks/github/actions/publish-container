@@ -14,8 +14,8 @@ tags=()
 
 if [[ "$GITHUB_REF" == refs/heads/master ]]; then
 	tags+=(ci)
-elif [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" == "$component"@v* && "${GITHUB_REF_NAME##*@v}" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-[0-9A-Za-z.-]+)?$ ]]; then
-	version=${GITHUB_REF_NAME##*@v}
+elif [[ "$GITHUB_REF" == refs/tags/* && "$GITHUB_REF_NAME" == "$component"@v* && "${GITHUB_REF_NAME#"$component"@v}" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-[0-9A-Za-z.-]+)?$ ]]; then
+	version=${GITHUB_REF_NAME#"$component"@v}
 	tags+=("$version")
 
 	if [[ "$version" == *-* ]]; then
