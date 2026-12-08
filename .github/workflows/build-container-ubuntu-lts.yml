@@ -29,6 +29,8 @@ jobs:
 
   runner:
     name: Select Runner
+    needs: changes
+    if: ${{ needs.changes.outputs.code == 'true' }}
     runs-on: ubuntu-latest
     permissions: {}
     outputs:
