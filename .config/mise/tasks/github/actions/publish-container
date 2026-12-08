@@ -8,7 +8,7 @@ set -euo pipefail
 : "${IMAGE:?IMAGE is required}"
 
 root=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../../../.." && pwd)
-component=$(jq -er '.packages["."].component' "$root/release-please-config.json")
+component=$(jq -er '.packages["."].component' "$root/.github/release-please-config.json")
 
 tags=()
 
