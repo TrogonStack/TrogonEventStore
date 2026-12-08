@@ -49,8 +49,10 @@ fi
 
 jq -e '
 	.packages["."]."release-type" == "simple" and
-	.packages["."]."include-component-in-tag" == false and
+	.packages["."].component == "TrogonEventStore" and
+	.packages["."]."include-component-in-tag" == true and
 	.packages["."]."include-v-in-tag" == true and
+	.packages["."]."tag-separator" == "@" and
 	.packages["."]."include-v-in-release-name" == false and
 	(.packages["."]."exclude-paths" | type == "array" and index("docs") != null) and
 	any(.packages["."]."extra-files"[];
