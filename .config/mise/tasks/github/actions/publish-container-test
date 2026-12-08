@@ -24,7 +24,7 @@ run_publish() {
 		'
 }
 
-stable=$(run_publish refs/tags/v0.0.2 v0.0.2)
+stable=$(run_publish refs/tags/TrogonEventStore@v0.0.2 TrogonEventStore@v0.0.2)
 expected_stable=$(printf '%s\n' \
 	"tag eventstore $image:0.0.2" \
 	"push $image:0.0.2" \
@@ -36,7 +36,7 @@ if [[ "$stable" != "$expected_stable" ]]; then
 	exit 1
 fi
 
-prerelease=$(run_publish refs/tags/v0.0.3-rc.1 v0.0.3-rc.1)
+prerelease=$(run_publish refs/tags/TrogonEventStore@v0.0.3-rc.1 TrogonEventStore@v0.0.3-rc.1)
 expected_prerelease=$(printf '%s\n' \
 	"tag eventstore $image:0.0.3-rc.1" \
 	"push $image:0.0.3-rc.1" \

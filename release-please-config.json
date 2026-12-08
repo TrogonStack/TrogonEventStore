@@ -7,7 +7,7 @@
       "release-type": "simple",
       "package-name": "TrogonEventStore",
       "component": "TrogonEventStore",
-      "include-component-in-tag": false,
+      "include-component-in-tag": true,
       "include-v-in-tag": true,
       "include-v-in-release-name": false,
       "pull-request-title-pattern": "chore${scope}: release${component} ${version}",
@@ -22,7 +22,8 @@
           "path": "src/Directory.Build.props",
           "xpath": "//VersionPrefix"
         }
-      ]
+      ],
+      "tag-separator": "@"
     }
   }
 }
