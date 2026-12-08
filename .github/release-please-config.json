@@ -11,7 +11,7 @@
       "include-v-in-tag": true,
       "include-v-in-release-name": false,
       "pull-request-title-pattern": "chore${scope}: release${component} ${version}",
-      "bump-minor-pre-major": false,
+      "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": false,
       "exclude-paths": [
         "docs"
@@ -23,7 +23,13 @@
           "xpath": "//VersionPrefix"
         }
       ],
-      "tag-separator": "@"
+      "tag-separator": "@",
+      "initial-version": "0.0.1"
     }
-  }
+  },
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": false,
+  "draft": false,
+  "draft-pull-request": false,
+  "prerelease": false
 }

@@ -4,8 +4,8 @@
 set -eu
 
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../../.." && pwd)
-manifest="$root/.release-please-manifest.json"
-config="$root/release-please-config.json"
+manifest="$root/.github/release-please-manifest.json"
+config="$root/.github/release-please-config.json"
 props="$root/src/Directory.Build.props"
 runtime_properties="$root/src/EventStore.Common/Utils/version.properties"
 
