@@ -1,7 +1,7 @@
 # BSD 3-Clause License
 
-Copyright (c) 2011-2024, Event Store Ltd. All rights reserved.
-Copyright (c) 2025, Straw Hat, LLC. All rights reserved.
+Copyright (c) 2011-2027, Event Store Ltd. All rights reserved.
+Copyright (c) 2025-2027, Straw Hat, LLC. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
